@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PackMaison - Le kit de survie pour votre quotidien</title>
+    <style>
+        /* Variables de couleur - Douces et professionnelles */
+        :root {
+            --primary: #2d6a4f; /* Vert sapin doux */
+            --secondary: #52b788; /* Vert menthe rassurant */
+            --background: #f8f9fa; /* Blanc cassé pour les yeux */
+            --dark: #212529; /* Gris très foncé pour le texte */
+            --light-card: #ffffff;
+            --accent: #d8f3dc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--light-card);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 60px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        /* 1. SECTION ACCUEIL & PRODUITS */
+        .hero {
+            text-align: center;
+            background: linear-gradient(135deg, var(--accent), #ffffff);
+            padding: 40px 20px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #495057;
+            max-width: 600px;
+            margin: 10px auto 0;
+        }
+
+        .grid-objects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .object-card {
+            background: var(--light-card);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border: 1px solid #e9ecef;
+        }
+
+        .object-card .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .object-card h3 {
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        /* 2. SECTION TARIFS */
+        .grid-pricing {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .price-card {
+            background: var(--light-card);
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: transform 0.2s;
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .price-card.popular {
+            border: 2px solid var(--secondary);
+        }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .price-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .price span {
+            font-size: 16px;
+            font-weight: normal;
+            color: #6c757d;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .features-list li {
+            margin-bottom: 10px;
+            color: #495057;
+        }
+
+        .features-list li::before {
+            content: "✓ ";
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* 3. SECTION COMMANDE */
+        .form-container {
+            background: var(--light-card);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border: 1px solid #e9ecef;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            background-color: #f8f9fa;
+            font-size: 16px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 5px;
+        }
+
+        .radio-group label {
+            font-weight: normal;
+            background: #f8f9fa;
+            border: 1px solid #ced4da;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+        }
+
+        .radio-group input {
+            display: none;
+        }
+
+        .radio-group input:checked + label {
+            background-color: var(--accent);
+            border-color: var(--secondary);
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 30px;
+        }
+
+        .btn-submit:hover {
+            background-color: #1e4633;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #e9ecef;
+            color: #6c757d;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📦 PackMaison</h1>
+    </header>
+
+    <div class="container">
+
+        <!-- SECTION 1 : ACCUEIL & PRÉSENTATION -->
+        <section id="accueil">
+            <div class="hero">
+                <h2>Ne tombez plus jamais en panne de l'essentiel</h2>
+                <p>Tous vos consommables de maison indispensables, réunis dans un kit unique. Économique, pratique, et livré directement chez vous avant que vous n'en manquiez.</p>
+            </div>
+
+            <div class="grid-objects">
+                <div class="object-card">
+                    <div class="icon">🧽</div>
+                    <h3>Éponges de cuisine</h3>
+                    <p>Qualité supérieure, haute durabilité.</p>
+                </div>
+                <div class="object-card">
+                    <div class="icon">🪥</div>
+                    <h3>Brosses à dents</h3>
+                    <p>Têtes rechargeables écologiques.</p>
+                </div>
+                <div class="object-card">
+                    <div class="icon">🗑️</div>
+                    <h3>Sacs poubelle</h3>
+                    <p>Ultra-résistants avec lien coulissant.</p>
+                </div>
+                <div class="object-card">
+                    <div class="icon">🧼</div>
+                    <h3>Pastilles Lave-vaisselle</h3>
+                    <p>Formule tout-en-1 efficacité maximale.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2 : LES TARIFS & PACKAGES -->
+        <section id="tarifs">
+            <h2>Nos Formules Économiques</h2>
+            <div class="grid-pricing">
+                
+                <!-- Pack Unique -->
+                <div class="price-card">
+                    <h3>Pack Solo</h3>
+                    <div class="price">14,90€ <span>/ kit</span></div>
+                    <ul class="features-list">
+                        <li>Idéal pour 1 personne</li>
+                        <li>Stock pour 1 mois entier</li>
+                        <li>Contient tous les essentiels de base</li>
+                    </ul>
+                </div>
+
+                <!-- Pack Duo -->
+                <div class="price-card popular">
+                    <div class="badge">Le Plus Populaire (-10%)</div>
+                    <h3>Pack Duo</h3>
+                    <div class="price">26,90€ <span>/ kit</span></div>
+                    <ul class="features-list">
+                        <li>Idéal pour les couples</li>
+                        <li>Stock pour 1 à 2 mois</li>
+                        <li>Quantités doublées</li>
+                        <li>Livraison prioritaire</li>
+                    </ul>
+                </div>
+
+                <!-- Pack Familial -->
+                <div class="price-card">
+                    <div class="badge" style="background-color: var(--primary);">Meilleure Offre (-20%)</div>
+                    <h3>Pack Familial</h3>
+                    <div class="price">39,90€ <span>/ kit</span></div>
+                    <ul class="features-list">
+                        <li>Idéal pour toute la famille</li>
+                        <li>Stock grand format longue durée</li>
+                        <li>Prix au produit imbattable</li>
+                        <li>Livraison gratuite incluse</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3 : LE FORMULAIRE DE COMMANDE -->
+        <section id="commande">
+            <h2>Finalisez votre commande</h2>
+            <div class="form-container">
+                <form action="#" method="POST" onsubmit="alert('Simulation de commande réussie !'); return false;">
+                    
+                    <!-- Choix du pack -->
+                    <div class="form-group">
+                        <label for="pack-select">Sélectionnez votre formule :</label>
+                        <select id="pack-select" required>
+                            <option value="solo">Pack Solo — 14,90€</option>
+                            <option value="duo" selected>Pack Duo — 26,90€ (Réduction incluse)</option>
+                            <option value="familial">Pack Familial — 39,90€ (Économie maximale)</option>
+                        </select>
+                    </div>
+
+                    <!-- Coordonnées -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nom">Nom</label>
+                            <input type="text" id="nom" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prenom">Prénom</label>
+                            <input type="text" id="prenom" placeholder="Votre prénom" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adresse">Adresse de livraison</label>
+                        <input type="text" id="adresse" placeholder="123 Rue de la Paix" required>
+                    </div>
+
+                    <!-- Mode de livraison -->
+                    <div class="form-group">
+                        <label>Mode de livraison :</label>
+                        <div class="radio-group">
+                            <input type="radio" id="domicile" name="livraison" value="domicile" checked>
+                            <label for="domicile">🏠 À domicile</label>
+
+                            <input type="radio" id="relai" name="livraison" value="relai">
+                            <label for="relai">📦 Point Relais</label>
+                        </div>
+                    </div>
+
+                    <!-- Paiement -->
+                    <div class="form-group">
+                        <label for="paiement">Moyen de paiement :</label>
+                        <select id="paiement" required>
+                            <option value="cb">💳 Carte Bancaire</option>
+                            <option value="paypal">📱 PayPal</option>
+                            <option value="apple">🍏 Apple Pay</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Commander mon PackMaison</button>
+                </form>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 PackMaison. Tous droits réservés. Vos consommables au meilleur prix.</p>
+    </footer>
+
+</body>
+</html>
